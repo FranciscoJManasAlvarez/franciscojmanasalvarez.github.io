@@ -483,6 +483,27 @@ main { padding: 3rem 0 4rem; }
   .pub-card .pub-thumb { width: 100%; height: 160px; }
 }
 
+/* Enlace a la versión interactiva en Robotic Park Lab (proyecto de innovación docente) */
+.pub-card .pub-thumb { position: relative; }
+.pub-card .pub-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 0.3rem 0 0.6rem; }
+.pub-interactive {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  padding: 0.4rem 0.95rem; border-radius: 999px;
+  background: var(--color-primary); color: var(--color-surface); font-weight: 700; font-size: 0.86rem;
+  border: 1px solid var(--color-primary);
+  animation: pub-glow 2.4s ease-out infinite;
+}
+.pub-interactive::before { content: "✦"; }
+.pub-interactive:hover { background: var(--color-primary-dark); border-color: var(--color-primary-dark); color: var(--color-surface); text-decoration: none; }
+@keyframes pub-glow { 0% { box-shadow: 0 0 0 0 rgba(3, 71, 58, 0.45); } 70% { box-shadow: 0 0 0 9px rgba(3, 71, 58, 0); } 100% { box-shadow: 0 0 0 0 rgba(3, 71, 58, 0); } }
+@media (prefers-reduced-motion: reduce) { .pub-interactive { animation: none; } }
+.pub-card.has-interactive { border-color: var(--color-accent); }
+.pub-badge {
+  position: absolute; top: 6px; left: 6px;
+  background: var(--color-accent); color: #fff; font-size: 0.66rem; font-weight: 700;
+  letter-spacing: 0.04em; text-transform: uppercase; padding: 0.15rem 0.45rem; border-radius: 6px;
+}
+
 /* ---------- Tarjetas genéricas en cuadrícula (Docencia, PFG/TFM…) ---------- */
 
 .grid-cards {
